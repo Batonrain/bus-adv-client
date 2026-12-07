@@ -37,7 +37,7 @@ export class DevicesListComponent implements OnInit {
 
   showTranslation(id: number, name: string): void {
     let deviceName = name.replace(".local", "");
-    const url = `http://Vpn.indoortv116.ru/${deviceName}`;
+    const url = `https://vpn.indoortv116.ru/${deviceName}`;
     this.ref = this.dialogService.open(VideoStreamComponent, {
       header: 'Прямая трансляция',
       width: '50%',
