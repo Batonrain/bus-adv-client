@@ -63,6 +63,7 @@ export class ChangeDeviceNameComponent implements OnInit {
         error: err => {
           this.buttonDisabled = true;
           console.log(err);
+          if (err.status === 409) this.ref.close({ error: err.error.message });
         }
       });
       console.log(model);

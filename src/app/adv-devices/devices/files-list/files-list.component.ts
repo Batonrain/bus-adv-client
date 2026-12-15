@@ -61,6 +61,7 @@ export class FilesListComponent implements OnInit {
         },
         error: err => {
           console.log(err);
+          if (err.status === 409) this.ref.close({ error: err.error.message });
         }
       })
   }

@@ -65,8 +65,10 @@ export class DevicesListComponent implements OnInit {
       }
     });
 
-    this.ref.onClose.subscribe((result: boolean) => {
-      if (result) {
+    this.ref.onClose.subscribe((result: any) => {
+      if (result?.error) {
+        this.messageService.add({ severity: 'error', summary: 'Имя не изменено', detail: result.error, life: 15000 });
+      } else if (result) {
         this.loadData();
         this.messageService.add({ severity: 'success', summary: 'Имя устройства успешно изменено' });
       }
@@ -88,8 +90,10 @@ export class DevicesListComponent implements OnInit {
       }
     });
 
-    this.ref.onClose.subscribe((result: boolean) => {
-      if (result) {
+    this.ref.onClose.subscribe((result: any) => {
+      if (result?.error) {
+        this.messageService.add({ severity: 'error', summary: 'Стартовый ролик не изменён', detail: result.error, life: 15000 });
+      } else if (result) {
         this.messageService.add({ severity: 'success', summary: `Стартовый ролик для устройства ${device} успешно изменен` });
       }
     });
@@ -136,6 +140,7 @@ export class DevicesListComponent implements OnInit {
             window.location.reload();
           },
           error: err => {
+            if (err.status === 409) this.messageService.add({ severity: 'error', summary: 'Устройство не перезагружено', detail: err.error.message, life: 15000 });
             console.log(err);
           }
         })
